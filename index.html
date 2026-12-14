@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a32">
+<title>Hotspot Keeper</title>
+<style>
+body{background:#0b1224;color:white;font-family:Arial,sans-serif;padding:22px;text-align:center}
+.card{background:#192642;padding:22px;border-radius:18px;margin:20px auto;max-width:420px}
+button{background:#347be0;color:white;border:0;padding:15px;border-radius:12px;width:100%;margin:8px 0;font-size:16px}
+p{color:#b9c7dc;line-height:1.8}
+</style>
+</head>
+<body>
+<h1>📶 Hotspot Keeper</h1>
+<div class="card">
+<h2 id="status">در حال بررسی...</h2>
+<p id="info">وضعیت اتصال اینترنت</p>
+<p>تعداد بررسی‌ها: <span id="count">0</span></p>
+<button onclick="check()">بررسی اینترنت</button>
+<button onclick="start()">شروع پایش خودکار</button>
+<button onclick="stop()">توقف پایش</button>
+</div>
+<p>این برنامه وضعیت اینترنت را بررسی می‌کند. اجرای مداوم در پس‌زمینه و جلوگیری قطعی از خاموش شدن هات‌اسپات در iOS تضمین‌شده نیست.</p>
+<script>
+let timer=null,count=0;
+async function check(){
+try{
+await fetch('https://www.gstatic.com/generate_204?t='+Date.now(),{mode:'no-cors',cache:'no-store'});
+document.getElementById('status').innerText='اتصال شبکه در دسترس است ✅';
+document.getElementById('info').innerText='بررسی اینترنت انجام شد';
+}catch(e){
+document.getElementById('status').innerText='اتصال ناموفق ⚠️';
+document.getElementById('info').innerText='اتصال Wi-Fi را بررسی کنید';
+}
+count++;
+document.getElementById('count').innerText=count;
+}
+function start(){
+stop();
+check();
+timer=setInterval(()=>{if(document.visibilityState==='visible')check()},60000);
+}
+function stop(){if(timer)clearInterval(timer);timer=null;}
+</script>
+</body>
+</html>
